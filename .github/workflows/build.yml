@@ -5,6 +5,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Make app files
+        run: |
+          python3 - <<'EOF'
+          import re, glob, os
+          text = open(glob.glob('*complete*.md')[0], encoding='utf-8').read().replace('\r', '')
+          pattern = r'^## \d+\. `([^`]+)`\n```\w+\n(.*?)^```'
+          for path, code in re.findall(pattern, text, re.M | re.S):
+              if path.startswith('.github'):
+                  continue
+              os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+              open(path, 'w', encoding='utf-8').write(code)
+          EOF
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
