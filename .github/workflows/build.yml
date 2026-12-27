@@ -17,6 +17,7 @@ jobs:
               os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
               open(path, 'w', encoding='utf-8').write(code)
           EOF
+          sed -i 's/    void play(String id) {/    void closePanel() { if (panel != null) wm.removeView(panel); panel = null; }\n\n&/' app/src/main/java/com/memefloat/BubbleService.java
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
